@@ -1,0 +1,81 @@
+{
+  "clock": "10:42",
+  "chosenAt": "10:43",
+  "user": { "username": "operator", "password": "crisis123", "role": "Operator" },
+  "incidents": [
+    { "id": "i1", "title": "Flood – Canal Road", "type": "Flood", "severity": "High", "location": "Canal Road, Old Town", "reported": "10:05", "updated": "10:41", "status": "Active", "pin": [0.52, 0.55],
+      "updates": [["10:41", "Water level rising on Canal Road"], ["10:38", "Two roads reported closed"], ["10:05", "Incident reported"]],
+      "area": { "radiusKm": 2, "population": "about 12,000",
+        "roads": [["Canal Road", "Full", "Closed"], ["Ring Road", "Busy", "Slow"]],
+        "hospitals": [["City Hospital", "3.1 km"], ["District Hospital", "4.5 km"]],
+        "utilities": [["Power Feeder 4", "High", "Outage"], ["Water Pump 2", "Available", "Normal"]] } },
+    { "id": "i2", "title": "Building fire – Old Town", "type": "Fire", "severity": "High", "location": "Market Street, Old Town", "reported": "10:20", "updated": "10:40", "status": "Active", "pin": [0.2, 0.3],
+      "updates": [["10:40", "Fire crews on scene"], ["10:20", "Incident reported"]],
+      "area": { "radiusKm": 2, "population": "about 3,500",
+        "roads": [["Market Street", "Full", "Closed"]], "hospitals": [["City Hospital", "2.2 km"]], "utilities": [["Gas Line 3", "Available", "Normal"]] } },
+    { "id": "i3", "title": "Road accident – Ring Road", "type": "Accident", "severity": "Medium", "location": "Ring Road, near Bridge", "reported": "10:31", "updated": "10:38", "status": "Active", "pin": [0.82, 0.3],
+      "updates": [["10:38", "One lane open"], ["10:31", "Incident reported"]],
+      "area": { "radiusKm": 2, "population": "about 800",
+        "roads": [["Ring Road", "Busy", "Slow"]], "hospitals": [["Teaching Hospital", "3.8 km"]], "utilities": [] } },
+    { "id": "i4", "title": "Power failure – Feeder 4 area", "type": "Power failure", "severity": "Low", "location": "Feeder 4, Old Town", "reported": "10:40", "updated": "10:41", "status": "Active", "pin": [0.4, 0.82],
+      "updates": [["10:41", "Crew assigned"], ["10:40", "Incident reported"]],
+      "area": { "radiusKm": 2, "population": "about 3,000 homes",
+        "roads": [], "hospitals": [["City Hospital", "3.6 km"]], "utilities": [["Power Feeder 4", "High", "Outage"]] } }
+  ],
+  "alerts": [
+    { "id": "a1", "kind": "error", "title": "Hospital full: District Hospital", "time": "10:41" },
+    { "id": "a2", "kind": "error", "title": "Road closed: Canal Road", "time": "10:38" },
+    { "id": "a3", "kind": "warning", "title": "Power outage: Feeder 4", "time": "10:40" }
+  ],
+  "resources": [
+    { "name": "City Hospital", "type": "Hospital", "status": "Available", "updated": "10:40" },
+    { "name": "District Hospital", "type": "Hospital", "status": "Full", "updated": "10:41" },
+    { "name": "Ambulance Unit 4", "type": "Ambulance", "status": "Available", "updated": "10:42" },
+    { "name": "Ambulance Unit 7", "type": "Ambulance", "status": "Busy", "text": "On a call – Busy", "updated": "10:39" },
+    { "name": "Fire Station 1", "type": "Fire and Rescue", "status": "Available", "updated": "10:38" }
+  ],
+  "counts": { "hospitals": [3, 4], "ambulances": [9, 12], "fire": [3, 4] },
+  "hospitals": [
+    { "name": "City Hospital", "beds": 18, "icu": 4, "km": 3.1, "status": "Available", "updated": "10:40" },
+    { "name": "District Hospital", "beds": 0, "icu": 0, "km": 4.5, "status": "Full", "updated": "10:41" },
+    { "name": "Teaching Hospital", "beds": 7, "icu": 2, "km": 6.0, "status": "Limited", "updated": "10:36" },
+    { "name": "Private Hospital", "beds": 11, "icu": 3, "km": 7.2, "status": "Available", "updated": "10:38" }
+  ],
+  "units": [
+    { "name": "Ambulance Unit 4", "type": "Ambulance", "status": "Available", "km": 1.2, "updated": "10:42" },
+    { "name": "Ambulance Unit 7", "type": "Ambulance", "status": "Busy", "text": "On a call – Busy", "km": 2.8, "updated": "10:39" },
+    { "name": "Ambulance Unit 9", "type": "Ambulance", "status": "Available", "km": 3.4, "updated": "10:41" },
+    { "name": "Fire Engine 2", "type": "Fire and Rescue", "status": "Available", "km": 2.1, "updated": "10:38" },
+    { "name": "Rescue Team 1", "type": "Fire and Rescue", "status": "Busy", "km": 4.0, "updated": "10:36" }
+  ],
+  "options": [
+    { "id": "A", "hospital": "City Hospital", "km": 3.1, "min": 9, "load": 62, "status": "Available",
+      "impact": { "extraKm": "0 km (nearest)", "extraMin": "0 min", "loadAfter": "67% full", "ambAfter": "8 of 12", "route": "Via Ring Road (Canal Road closed)" } },
+    { "id": "B", "hospital": "Private Hospital", "km": 7.2, "min": 16, "load": 48, "status": "Available",
+      "impact": { "extraKm": "+4.1 km compared with Option A", "extraMin": "+7 min", "loadAfter": "53% full", "ambAfter": "8 of 12", "route": "Via Ring Road (Canal Road closed)" } },
+    { "id": "C", "hospital": "Teaching Hospital", "km": 6.0, "min": 14, "load": 85, "status": "Limited",
+      "impact": { "extraKm": "+2.9 km compared with Option A", "extraMin": "+5 min", "loadAfter": "90% full", "ambAfter": "8 of 12", "route": "Via Ring Road (Canal Road closed)" } }
+  ],
+  "roads": [
+    ["Canal Road", "Full", "Closed", "–", "10:38"],
+    ["Ring Road", "Busy", "Slow", "+12 min", "10:40"],
+    ["Old Town Bridge", "Busy", "Congested", "+8 min", "10:41"],
+    ["Main Boulevard", "Available", "Clear", "None", "10:42"]
+  ],
+  "transport": [
+    ["Bus Route 7", "Full", "Suspended", "Detour via Ring Road", "10:36"],
+    ["Bus Route 12", "Busy", "Delayed", "About 15 min late", "10:40"],
+    ["Metro Line 1", "Available", "Running", "Normal service", "10:42"],
+    ["Metro Line 2", "Available", "Running", "Normal service", "10:42"]
+  ],
+  "utilities": [
+    ["Power Feeder 4", "High", "Outage", "Old Town, about 3,000 homes", "10:40"],
+    ["Water Pump 2", "Available", "Normal", "Canal Road area", "10:38"],
+    ["Gas Line 3", "Available", "Normal", "City wide", "10:35"],
+    ["Telecom Node 5", "Medium", "Degraded", "Ring Road area", "10:39"]
+  ],
+  "weather": {
+    "now": "Heavy rain", "temp": "24 °C", "wind": "18 km/h", "until": "13:00",
+    "forecast": [["11:00", "Heavy rain", "90%"], ["12:00", "Rain", "70%"], ["13:00", "Light rain", "40%"]]
+  }
+}
