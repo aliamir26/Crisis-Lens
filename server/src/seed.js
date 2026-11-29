@@ -29,8 +29,10 @@ export function seed(db, { operatorPassword } = {}) {
     const w = d.weather;
     ins('INSERT INTO weather VALUES (1,?,?,?,?)').run(w.now, w.temp, w.wind, w.until);
     w.forecast.forEach(([at, text, rain]) => ins('INSERT INTO forecast (at,text,rain) VALUES (?,?,?)').run(at, text, rain));
-    db.exec('DELETE FROM options');
-    d.options.forEach((o) => ins('INSERT INTO options VALUES (?,?,?,?,?,?,?)').run(o.id, o.hospital, o.km, o.min, o.load, o.status, o.impact.route));
+        // Upsert (not delete) so saved decisions that point at an option never break a restart.
+    d.options.forEach((o) => ins('INSERT INTO options VALUES (?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET hospital=excluded.hospital,km=excluded.km,minutes=excluded.minutes,load=excluded.load,status=excluded.status,route=excluded.route').run(o.id, o.hospital, o.km, o.min, o.load, o.status, o.impact.route));
+    const keep = d.options.map((o) => o.id);
+    db.prepare(`DELETE FROM options WHERE id NOT IN (${keep.map(() => '?').join(',')}) AND id NOT IN (SELECT option_id FROM decisions)`).run(...keep);
     // The one sample account. The password is stored only as a bcrypt hash.
     const hash = bcrypt.hashSync(operatorPassword || d.user.password, 10);
     ins('INSERT INTO users (username,password_hash,role) VALUES (?,?,?) ON CONFLICT(username) DO UPDATE SET password_hash=excluded.password_hash, role=excluded.role').run(d.user.username, hash, d.user.role);
